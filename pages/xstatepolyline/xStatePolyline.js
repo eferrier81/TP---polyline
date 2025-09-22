@@ -19,8 +19,39 @@ const polylineMachine = createMachine(
         /** @xstate-layout N4IgpgJg5mDOIC5gF8A0IB2B7CdGgAcsAbATwBkBLDMfEI2SgF0qwzoA9EBaANnVI9eAOgAM4iZMkB2ZGnokK1MMMoRitJAsYs2nRABYATAMQAOAIzCD0gJwXetgwGZezgw9ty5QA */
         id: "polyLine",
         initial: "idle",
-        states : {
+        states: {
             idle: {
+                on: {
+                    MOUSECLICK: {
+                        target: "drawing",
+                        actions: ["createLine"]
+                    }
+                }
+            },
+            drawing: {
+                on: {
+                    MOUSEMOVE: {
+                        actions: ["setLastPoint"]
+                    },
+                    MOUSECLICK: {
+                        target: "drawing",
+                        actions: ["addPoint"],
+                        cond: "pasPlein"
+                    },
+                    Backspace: {
+                        target: "drawing",
+                        actions: ["removeLastPoint"],
+                        cond: "plusDeDeuxPoints"
+                    },
+                    Enter: {
+                        target: "idle",
+                        actions: ["saveLine"]
+                    },
+                    Escape: {
+                        target: "idle",
+                        actions: ["abandon"]
+                    }
+                }
             }
         }
     },
@@ -67,7 +98,9 @@ const polylineMachine = createMachine(
             // Abandonner le tracé de la polyline
             abandon: (context, event) => {
                 // Supprimer la variable polyline :
-                
+                polyline.destroy(); // Supprime la polyline du layer
+                polyline = null; // Reset la variable
+                layer.batchDraw(); // Redessine le layer
             },
             // Supprimer le dernier point de la polyline
             removeLastPoint: (context, event) => {
@@ -84,7 +117,8 @@ const polylineMachine = createMachine(
             pasPlein: (context, event) => {
                 // Retourner vrai si la polyline a moins de 10 points
                 // attention : dans le tableau de points, chaque point est représenté par 2 valeurs (coordonnées x et y)
-                
+                // Le dernier point est provisoire donc on le soustrait
+                return polyline.points().length < (MAX_POINTS * 2 + 2); // +2 pour le point provisoire
             },
             // On peut enlever un point
             plusDeDeuxPoints: (context, event) => {
