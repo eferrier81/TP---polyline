@@ -16,7 +16,7 @@ let polyline // La polyline en cours de construction;
 
 const polylineMachine = createMachine(
     {
-        /** @xstate-layout N4IgpgJg5mDOIC5gF8A0IB2B7CdGgAcsAbATwBkBLDMfEI2SgF0qwzoA9EBaANnVI9eAOgAM4iZMkB2ZGnokK1MMMoRitJAsYs2nRABYATAMQAOAIzCD0gJwXetgwGZezgw9ty5QA */
+        /** @xstate-layout N4IgpgJg5mDOIC5QAcD2AbAngGQJYDswA6XCdMAYgFkB5AVQGUBRAYWwEkWBpAbQAYAuohSpYuAC65U+YSAAeiAEx8ArEQBsARgAcAThWKA7IfW7Fi3QBoQmRIYDMRbc-sAWddpMntrlQF8-azQsPEIiCAAnAEMAdwIoanpmWgA1Jn4hJBA0MUlpWQUETXs+IhVNXV13Ct11e3sVbWtbBHtTImNNOodtFVVdQwCgjBwCYkjY+MTGVg5uDNkciSkZLMK3NVV6+r1DC3sfZsQu1w6+RW16zWKbzSHskdDx6Lj8BIAhKIBjAGtYZG+YAWWSWeVWoHWKnUTkU5WMrkU6gclUMR1a9l0RC6uj4Dguilc+n8gQeITG4ReUyY+HEYAiwJEuRWBWOmkMRD4fFcfAqPL4dXcrjRJzOF1cmhUA3KGPuwVGYQmrwSTFgXyiyCBgkWomW+TWiARGnUHj4UqMrj2mjRsO0HMa3MMKnc9k0vgCJPwqAgcG1ZMI2qZeohiAAtJciK5XM4TFUqipDFabKHihpruoLQ143tJbLHuTSOQA7rwfJQw0I1HPKZCb4E8LPBpDFVcao9KYobm-c9Jm8i2CWQhzGoKi7jcpPLpNATrdpNBy3AMSrjjOdiQEgA */
         id: "polyLine",
         initial: "idle",
         states: {
